@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge Base — CatalystOps AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-chocolate': '#382820',
+        'cocoa-brown': '#795548',
+        'pastel-cream': '#F7F2E9',
+        'vanilla-card': '#FFFCF6',
+        'soft-caramel': '#DCC4AA',
+        'muted-sage': '#B8C5AD',
+        'dusty-terracotta': '#DDB6A5',
+        'warm-sand': '#E7DED2',
+        'primary-text': '#30251F',
+        'secondary-text': '#796C63',
+        'sage-surface': '#E8EFE2',
+        'on-sage-surface': '#283322',
+        'caramel-surface': '#F4E9DC',
+        'on-caramel-surface': '#46291E',
+        'terracotta-surface': '#F6E5DE',
+        'on-terracotta-surface': '#5C2A1E',
+        'sidebar-surface': '#382820',
+        'on-sidebar': '#F7F2E9',
+        'on-sidebar-muted': '#C8B8AC',
+        'sidebar-active': '#4D392F',
+        'light-primary': '#382820',
+        'light-on-primary': '#FFFCF6',
+        'light-secondary': '#795548',
+        'light-on-secondary': '#FFFCF6',
+        'light-surface': '#F7F2E9',
+        'light-on-surface': '#30251F',
+        'light-surface-card': '#FFFCF6',
+        'light-on-surface-card': '#30251F',
+        'light-surface-subtle': '#EFE8DC',
+        'light-on-surface-subtle': '#30251F',
+        'light-outline': '#E7DED2',
+        'light-error': '#93000A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'editorial': ['"Lora"', 'sans-serif'],
+        'metric': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'editorial-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'editorial-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'editorial-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'metric-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-pastel-cream text-primary-text font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-pastel-cream" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-dark-chocolate/40 z-30 lg:hidden" hidden aria-hidden="true"></div>
+
+    <!-- Collapsible Left Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-[232px] min-h-[1024px] bg-sidebar-surface text-on-sidebar flex flex-col justify-between shrink-0 border-r border-dark-chocolate transition-[width,transform] duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between gap-2 px-2 py-1">
+          <a href="../operations-dashboard/OperationsDashboard.html" class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded bg-cocoa-brown text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">deployed_code</span>
+            </span>
+            <span data-sidebar-label class="font-editorial text-title-md text-on-sidebar truncate">CatalystOps</span>
+          </a>
+          <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+          </button>
+          <button id="sidebar-close-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-7 h-7 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <span data-sidebar-label data-design-text-token="label-sm" class="px-2.5 pb-1 font-label text-label-sm text-on-sidebar-muted">Workspace</span>
+            <a href="../operations-dashboard/OperationsDashboard.html" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">dashboard</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">Overview</span>
+            </a>
+            <a href="../ai-assistant/AIAssistant.html" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">auto_awesome</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">AI Assistant</span>
+            </a>
+            <a href="../events/Events.html" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">calendar_today</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">Events</span>
+            </a>
+            <a href="../partnerships/Partnerships.html" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">handshake</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">Partnerships</span>
+            </a>
+            <a href="../tasks/Tasks.html" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">check_circle</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">Tasks</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-sidebar-label data-design-text-token="label-sm" class="px-2.5 pb-1 font-label text-label-sm text-on-sidebar-muted">Resources</span>
+            <a href="../communications/Communications.html" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">mail</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">Communications</span>
+            </a>
+            <a href="../reports/Reports.html" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">bar_chart</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">Reports</span>
+            </a>
+            <a href="#knowledge-base" aria-current="page" class="flex items-center gap-3 px-2.5 py-2 rounded bg-sidebar-active text-on-sidebar transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">menu_book</span>
+              <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg truncate">Knowledge Base</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span data-sidebar-label data-design-text-token="label-sm" class="px-2.5 pb-1 font-label text-label-sm text-on-sidebar-muted">Administration</span>
+            <a href="../activity-log/ActivityLog.html" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">history</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">Activity Log</span>
+            </a>
+            <a href="../settings/Settings.html" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">settings</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-sidebar-active">
+        <div class="flex items-center gap-2.5 px-2 py-1">
+          <span class="w-7 h-7 rounded-full bg-soft-caramel text-dark-chocolate font-label text-label-sm flex items-center justify-center shrink-0">EV</span>
+          <div data-sidebar-label class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar truncate">Elena Vance</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted truncate">VP of Operations</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-20 bg-pastel-cream border-b border-warm-sand px-4 sm:px-page-margin py-3">
+        <div class="max-w-[1360px] mx-auto flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-vanilla-card border border-warm-sand text-primary-text hover:bg-light-surface-subtle">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+            </button>
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-secondary-text">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Resources</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">Knowledge Base</span>
+            </nav>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative hidden sm:flex items-center w-64 lg:w-72">
+              <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search workspace</span>
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-secondary-text absolute left-3 pointer-events-none">search</span>
+              <input type="search" placeholder="Search tasks, events, partners..." class="w-full rounded bg-vanilla-card border border-warm-sand pl-9 pr-3 py-1.5 font-body text-body-sm text-primary-text placeholder:text-secondary-text focus:border-cocoa-brown focus:outline-none focus:ring-1 focus:ring-cocoa-brown">
+            </label>
+
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-vanilla-card text-primary-text border border-warm-sand hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cocoa-brown transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-cocoa-brown"></span>
+            </button>
+
+            <button type="button" aria-label="Account profile" class="inline-flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-vanilla-card border border-warm-sand hover:bg-light-surface-subtle transition-colors duration-state-change ease-state-change">
+              <span class="w-6 h-6 rounded-full bg-dark-chocolate text-light-on-primary font-label text-label-sm flex items-center justify-center">EV</span>
+              <span data-design-text-token="label-md" class="hidden md:inline font-label text-label-md text-primary-text">Elena</span>
+              <span class="material-symbols-outlined text-[16px] text-secondary-text" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 px-4 sm:px-page-margin py-6 sm:py-8">
+        <div class="max-w-[1360px] mx-auto flex flex-col gap-gutter-lg">
+
+          <!-- Page Heading & Action Area -->
+          <section class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-1">
+            <div class="flex flex-col gap-1.5 max-w-2xl">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="editorial-lg" class="font-editorial text-editorial-lg-mobile sm:text-editorial-lg text-dark-chocolate text-balance">
+                Knowledge Base
+              </h1>
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-secondary-text text-pretty">
+                Standard operating playbooks, partner onboarding guides, and public reference assets.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-dark-chocolate text-light-on-primary hover:bg-cocoa-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cocoa-brown transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">New article</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Two-Column Knowledge Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+            <!-- Left Column: Operational Playbooks (8 of 12 cols) -->
+            <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-8 bg-vanilla-card border border-warm-sand rounded-md p-5 sm:p-6 flex flex-col gap-4">
+              <header class="flex items-center justify-between gap-3 pb-2 border-b border-warm-sand">
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-chocolate">Operational playbooks</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">14 verified procedures indexed for the team and AI Assistant</p>
+                </div>
+              </header>
+
+              <div class="divide-y divide-warm-sand">
+                <article class="py-3.5 first:pt-1 last:pb-1 flex items-start justify-between gap-4">
+                  <div class="flex flex-col gap-1">
+                    <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-dark-chocolate">Partner Summit Run-of-Show &amp; Contingency Guide</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">AV checks, speaker arrival protocol, and catering escalation contacts.</p>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums">Updated Dec 12, 2026 · Events</span>
+                  </div>
+                  <a href="#article" class="font-label text-label-md text-cocoa-brown hover:text-dark-chocolate shrink-0">Read</a>
+                </article>
+
+                <article class="py-3.5 first:pt-1 last:pb-1 flex items-start justify-between gap-4">
+                  <div class="flex flex-col gap-1">
+                    <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-dark-chocolate">Strategic Partner SLA Renewal Checklist</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Standard legal redlines, 30-day notice cadence, and executive sign-off thresholds.</p>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums">Updated Dec 09, 2026 · Partnerships</span>
+                  </div>
+                  <a href="#article" class="font-label text-label-md text-cocoa-brown hover:text-dark-chocolate shrink-0">Read</a>
+                </article>
+
+                <article class="py-3.5 first:pt-1 last:pb-1 flex items-start justify-between gap-4">
+                  <div class="flex flex-col gap-1">
+                    <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-dark-chocolate">Quarterly Vendor Insurance &amp; Compliance Audit</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Certificate verification steps and archiving requirements for Finance Ops.</p>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums">Updated Dec 03, 2026 · Compliance</span>
+                  </div>
+                  <a href="#article" class="font-label text-label-md text-cocoa-brown hover:text-dark-chocolate shrink-0">Read</a>
+                </article>
+              </div>
+            </section>
+
+            <!-- Right Column: Public Reference Assets Directory (4 of 12 cols) -->
+            <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 bg-vanilla-card border border-warm-sand rounded-md p-5 flex flex-col gap-3.5">
+              <header class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-chocolate">Public reference assets</h2>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Directory</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">
+                Approved website and press materials maintained for partner co-marketing.
+              </p>
+
+              <ul class="divide-y divide-warm-sand">
+                <li class="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-3">
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-chocolate">Website photographs</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Approved event &amp; team stills</span>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-dark-chocolate tabular-nums">42</span>
+                </li>
+
+                <li class="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-3">
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-chocolate">Verified testimonials</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Cleared partner quotes</span>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-dark-chocolate tabular-nums">18</span>
+                </li>
+
+                <li class="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-3">
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-chocolate">Brand &amp; press kits</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Co-marketing guidelines</span>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-dark-chocolate tabular-nums">6</span>
+                </li>
+              </ul>
+            </section>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('sidebar-open-btn');
+      var closeBtn = document.getElementById('sidebar-close-btn');
+      var collapseBtn = document.getElementById('sidebar-collapse-btn');
+      var sidebarLabels = document.querySelectorAll('[data-sidebar-label]');
+      var isCollapsed = false;
+
+      if (openBtn) openBtn.addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; });
+      if (closeBtn) closeBtn.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+      if (backdrop) backdrop.addEventListener('click', function () { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', function () {
+          isCollapsed = !isCollapsed;
+          sidebar.classList.toggle('w-[232px]', !isCollapsed);
+          sidebar.classList.toggle('w-[72px]', isCollapsed);
+          sidebarLabels.forEach(function (el) { el.hidden = isCollapsed; });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

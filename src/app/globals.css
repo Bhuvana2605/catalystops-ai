@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #F7F2E9;
+  --foreground: #30251F;
+  --card: #FFFCF6;
+  --card-foreground: #30251F;
+  --muted: #EFE8DC;
+  --muted-foreground: #796C63;
+  --border: #E7DED2;
+}
+
+.dark {
+  --background: #1E1714;
+  --foreground: #F7F2E9;
+  --card: #281F1B;
+  --card-foreground: #F7F2E9;
+  --muted: #332722;
+  --muted-foreground: #C8B8AC;
+  --border: #3F312B;
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-only-content {
+    border: none !important;
+    box-shadow: none !important;
+  }
+}

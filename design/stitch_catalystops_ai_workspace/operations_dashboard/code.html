@@ -1,0 +1,763 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operations Dashboard — CatalystOps AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-chocolate': '#382820',
+        'cocoa-brown': '#795548',
+        'pastel-cream': '#F7F2E9',
+        'vanilla-card': '#FFFCF6',
+        'soft-caramel': '#DCC4AA',
+        'muted-sage': '#B8C5AD',
+        'dusty-terracotta': '#DDB6A5',
+        'warm-sand': '#E7DED2',
+        'primary-text': '#30251F',
+        'secondary-text': '#796C63',
+        'sage-surface': '#E8EFE2',
+        'on-sage-surface': '#283322',
+        'caramel-surface': '#F4E9DC',
+        'on-caramel-surface': '#46291E',
+        'terracotta-surface': '#F6E5DE',
+        'on-terracotta-surface': '#5C2A1E',
+        'sidebar-surface': '#382820',
+        'on-sidebar': '#F7F2E9',
+        'on-sidebar-muted': '#C8B8AC',
+        'sidebar-active': '#4D392F',
+        'light-primary': '#382820',
+        'light-on-primary': '#FFFCF6',
+        'light-secondary': '#795548',
+        'light-on-secondary': '#FFFCF6',
+        'light-surface': '#F7F2E9',
+        'light-on-surface': '#30251F',
+        'light-surface-card': '#FFFCF6',
+        'light-on-surface-card': '#30251F',
+        'light-surface-subtle': '#EFE8DC',
+        'light-on-surface-subtle': '#30251F',
+        'light-outline': '#E7DED2',
+        'light-error': '#93000A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'editorial': ['"Lora"', 'sans-serif'],
+        'metric': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'editorial-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'editorial-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'editorial-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'metric-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-pastel-cream text-primary-text font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-pastel-cream" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-dark-chocolate/40 z-30 lg:hidden" hidden aria-hidden="true"></div>
+
+    <!-- Collapsible Left Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-[232px] min-h-[1024px] bg-sidebar-surface text-on-sidebar flex flex-col justify-between shrink-0 border-r border-dark-chocolate transition-[width,transform] duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <!-- Brand Header & Collapse Control -->
+        <div class="flex items-center justify-between gap-2 px-2 py-1">
+          <a href="#overview" class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded bg-cocoa-brown text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">deployed_code</span>
+            </span>
+            <span data-sidebar-label class="font-editorial text-title-md text-on-sidebar truncate">CatalystOps</span>
+          </a>
+          <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+          </button>
+          <button id="sidebar-close-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-7 h-7 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Categories -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-6">
+          <!-- Workspace -->
+          <div class="flex flex-col gap-1">
+            <span data-sidebar-label data-design-text-token="label-sm" class="px-2.5 pb-1 font-label text-label-sm text-on-sidebar-muted">Workspace</span>
+            <a href="#overview" aria-current="page" class="flex items-center gap-3 px-2.5 py-2 rounded bg-sidebar-active text-on-sidebar transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">dashboard</span>
+              <span data-sidebar-label data-design-text-token="label-lg" class="font-label text-label-lg truncate">Overview</span>
+            </a>
+            <a href="#ai-assistant" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">auto_awesome</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">AI Assistant</span>
+            </a>
+            <a href="#events" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">calendar_today</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">Events</span>
+            </a>
+            <a href="#partnerships" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">handshake</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">Partnerships</span>
+            </a>
+            <a href="#tasks" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">check_circle</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">Tasks</span>
+            </a>
+          </div>
+
+          <!-- Resources -->
+          <div class="flex flex-col gap-1">
+            <span data-sidebar-label data-design-text-token="label-sm" class="px-2.5 pb-1 font-label text-label-sm text-on-sidebar-muted">Resources</span>
+            <a href="#communications" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">mail</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">Communications</span>
+            </a>
+            <a href="#reports" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">bar_chart</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">Reports</span>
+            </a>
+            <a href="#knowledge-base" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">menu_book</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">Knowledge Base</span>
+            </a>
+          </div>
+
+          <!-- Administration -->
+          <div class="flex flex-col gap-1">
+            <span data-sidebar-label data-design-text-token="label-sm" class="px-2.5 pb-1 font-label text-label-sm text-on-sidebar-muted">Administration</span>
+            <a href="#activity-log" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">history</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">Activity Log</span>
+            </a>
+            <a href="#settings" class="flex items-center gap-3 px-2.5 py-2 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active/60 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">settings</span>
+              <span data-sidebar-label data-design-text-token="body-sm" class="font-body text-body-sm truncate">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Subtle Workspace Identity Footer -->
+      <div class="p-4 border-t border-sidebar-active">
+        <div class="flex items-center gap-2.5 px-2 py-1">
+          <span class="w-7 h-7 rounded-full bg-soft-caramel text-dark-chocolate font-label text-label-sm flex items-center justify-center shrink-0">EV</span>
+          <div data-sidebar-label class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar truncate">Elena Vance</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted truncate">VP of Operations</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Compact Top Header -->
+      <header class="sticky top-0 z-20 bg-pastel-cream border-b border-warm-sand px-4 sm:px-page-margin py-3">
+        <div class="max-w-[1360px] mx-auto flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <button id="sidebar-open-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-vanilla-card border border-warm-sand text-primary-text hover:bg-light-surface-subtle">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+            </button>
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-secondary-text">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Workspace</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">Overview</span>
+            </nav>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative hidden sm:flex items-center w-64 lg:w-72">
+              <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search workspace</span>
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-secondary-text absolute left-3 pointer-events-none">search</span>
+              <input type="search" placeholder="Search tasks, events, partners..." class="w-full rounded bg-vanilla-card border border-warm-sand pl-9 pr-3 py-1.5 font-body text-body-sm text-primary-text placeholder:text-secondary-text focus:border-cocoa-brown focus:outline-none focus:ring-1 focus:ring-cocoa-brown">
+            </label>
+
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-vanilla-card text-primary-text border border-warm-sand hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cocoa-brown transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-cocoa-brown"></span>
+            </button>
+
+            <button type="button" aria-label="Account profile" class="inline-flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-vanilla-card border border-warm-sand hover:bg-light-surface-subtle transition-colors duration-state-change ease-state-change">
+              <span class="w-6 h-6 rounded-full bg-dark-chocolate text-light-on-primary font-label text-label-sm flex items-center justify-center">EV</span>
+              <span data-design-text-token="label-md" class="hidden md:inline font-label text-label-md text-primary-text">Elena</span>
+              <span class="material-symbols-outlined text-[16px] text-secondary-text" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Workspace -->
+      <main class="flex-1 px-4 sm:px-page-margin py-6 sm:py-8">
+        <div class="max-w-[1360px] mx-auto flex flex-col gap-gutter-lg">
+
+          <!-- Page Heading & Action Area -->
+          <section class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2">
+            <div class="flex flex-col gap-1.5 max-w-2xl">
+              <div class="flex items-center gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Tuesday, Dec 15, 2026</span>
+                <span class="text-secondary-text" aria-hidden="true">·</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-cocoa-brown">Q4 Operations Cycle</span>
+              </div>
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="editorial-lg" class="font-editorial text-editorial-lg-mobile sm:text-editorial-lg text-dark-chocolate text-balance">
+                Good morning, Elena
+              </h1>
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-secondary-text text-pretty">
+                Two overdue tasks, three partner follow-ups, and tomorrow&#39;s Q1 Summit dry run require your attention today.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-vanilla-card text-primary-text border border-warm-sand hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cocoa-brown transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px] text-cocoa-brown" aria-hidden="true">summarize</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Weekly brief</span>
+              </button>
+
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-dark-chocolate text-light-on-primary hover:bg-cocoa-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cocoa-brown transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Create task</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Four Primary KPI Cards in a Single Desktop Row -->
+          <section aria-label="Operational key metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- KPI 1: Upcoming events -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-vanilla-card border border-warm-sand rounded-md p-5 flex flex-col justify-between gap-3 h-full">
+              <header class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Upcoming events</h2>
+                <span class="w-8 h-8 rounded bg-caramel-surface text-on-caramel-surface flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+                </span>
+              </header>
+              <div class="flex items-baseline justify-between gap-2">
+                <span data-design-text-token="metric-lg" class="font-metric text-metric-lg text-dark-chocolate tabular-nums">12</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Next 14 days</span>
+              </div>
+            </article>
+
+            <!-- KPI 2: Open tasks -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-vanilla-card border border-warm-sand rounded-md p-5 flex flex-col justify-between gap-3 h-full">
+              <header class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Open tasks</h2>
+                <span class="w-8 h-8 rounded bg-sage-surface text-on-sage-surface flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+                </span>
+              </header>
+              <div class="flex items-baseline justify-between gap-2">
+                <span data-design-text-token="metric-lg" class="font-metric text-metric-lg text-dark-chocolate tabular-nums">38</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">14 due this week</span>
+              </div>
+            </article>
+
+            <!-- KPI 3: Pending partnership follow-ups -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-vanilla-card border border-warm-sand rounded-md p-5 flex flex-col justify-between gap-3 h-full">
+              <header class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Pending partnership follow-ups</h2>
+                <span class="w-8 h-8 rounded bg-caramel-surface text-on-caramel-surface flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">handshake</span>
+                </span>
+              </header>
+              <div class="flex items-baseline justify-between gap-2">
+                <span data-design-text-token="metric-lg" class="font-metric text-metric-lg text-dark-chocolate tabular-nums">7</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">3 awaiting reply</span>
+              </div>
+            </article>
+
+            <!-- KPI 4: Overdue tasks -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-vanilla-card border border-warm-sand rounded-md p-5 flex flex-col justify-between gap-3 h-full">
+              <header class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Overdue tasks</h2>
+                <span class="w-8 h-8 rounded bg-terracotta-surface text-on-terracotta-surface flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                </span>
+              </header>
+              <div class="flex items-baseline justify-between gap-2">
+                <span data-design-text-token="metric-lg" class="font-metric text-metric-lg text-dark-chocolate tabular-nums">2</span>
+                <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-terracotta-surface text-on-terracotta-surface">
+                  <span class="w-1.5 h-1.5 rounded-full bg-on-terracotta-surface" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Needs review</span>
+                </span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Balanced 12-Column Two-Column Workspace (65% Left / 35% Right) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+            <!-- Left Column (~65% -> 8 of 12 cols) -->
+            <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+              <!-- 1. Task Activity Chart (Grouped Bar Chart: Assigned vs Completed) -->
+              <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-vanilla-card border border-warm-sand rounded-md p-5 sm:p-6 flex flex-col gap-5">
+                <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex flex-col gap-0.5">
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-chocolate">Task activity</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Assigned versus completed tasks across the last six weeks</p>
+                  </div>
+                  <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-sm bg-soft-caramel border border-warm-sand inline-block" aria-hidden="true"></span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-primary-text">Assigned</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="w-3 h-3 rounded-sm bg-muted-sage border border-warm-sand inline-block" aria-hidden="true"></span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-primary-text">Completed</span>
+                    </div>
+                  </div>
+                </header>
+
+                <!-- Grouped Bar Chart SVG -->
+                <div class="w-full">
+                  <svg viewBox="0 0 680 230" class="w-full h-auto" role="img" aria-label="Grouped bar chart comparing assigned versus completed tasks over 6 weeks">
+                    <!-- Horizontal Gridlines -->
+                    <line x1="42" y1="20" x2="660" y2="20" stroke="#E7DED2" stroke-width="1"></line>
+                    <line x1="42" y1="62" x2="660" y2="62" stroke="#E7DED2" stroke-width="1"></line>
+                    <line x1="42" y1="104" x2="660" y2="104" stroke="#E7DED2" stroke-width="1"></line>
+                    <line x1="42" y1="146" x2="660" y2="146" stroke="#E7DED2" stroke-width="1"></line>
+                    <line x1="42" y1="188" x2="660" y2="188" stroke="#E7DED2" stroke-width="1.5"></line>
+
+                    <!-- Y-Axis Labels -->
+                    <text x="32" y="24" text-anchor="end" fill="#796C63" font-family="Manrope, sans-serif" font-size="11" font-weight="500">40</text>
+                    <text x="32" y="66" text-anchor="end" fill="#796C63" font-family="Manrope, sans-serif" font-size="11" font-weight="500">30</text>
+                    <text x="32" y="108" text-anchor="end" fill="#796C63" font-family="Manrope, sans-serif" font-size="11" font-weight="500">20</text>
+                    <text x="32" y="150" text-anchor="end" fill="#796C63" font-family="Manrope, sans-serif" font-size="11" font-weight="500">10</text>
+                    <text x="32" y="192" text-anchor="end" fill="#796C63" font-family="Manrope, sans-serif" font-size="11" font-weight="500">0</text>
+
+                    <!-- Week 1: Nov 10 (Assigned 24, Completed 21) -->
+                    <rect x="68" y="87" width="24" height="101" rx="4" fill="#DCC4AA"></rect>
+                    <rect x="96" y="100" width="24" height="88" rx="4" fill="#B8C5AD"></rect>
+                    <text x="94" y="210" text-anchor="middle" fill="#796C63" font-family="Manrope, sans-serif" font-size="12" font-weight="500">Nov 10</text>
+
+                    <!-- Week 2: Nov 17 (Assigned 29, Completed 26) -->
+                    <rect x="168" y="66" width="24" height="122" rx="4" fill="#DCC4AA"></rect>
+                    <rect x="196" y="79" width="24" height="109" rx="4" fill="#B8C5AD"></rect>
+                    <text x="194" y="210" text-anchor="middle" fill="#796C63" font-family="Manrope, sans-serif" font-size="12" font-weight="500">Nov 17</text>
+
+                    <!-- Week 3: Nov 24 (Assigned 22, Completed 20) -->
+                    <rect x="268" y="96" width="24" height="92" rx="4" fill="#DCC4AA"></rect>
+                    <rect x="296" y="104" width="24" height="84" rx="4" fill="#B8C5AD"></rect>
+                    <text x="294" y="210" text-anchor="middle" fill="#796C63" font-family="Manrope, sans-serif" font-size="12" font-weight="500">Nov 24</text>
+
+                    <!-- Week 4: Dec 1 (Assigned 34, Completed 31) -->
+                    <rect x="368" y="45" width="24" height="143" rx="4" fill="#DCC4AA"></rect>
+                    <rect x="396" y="58" width="24" height="130" rx="4" fill="#B8C5AD"></rect>
+                    <text x="394" y="210" text-anchor="middle" fill="#796C63" font-family="Manrope, sans-serif" font-size="12" font-weight="500">Dec 1</text>
+
+                    <!-- Week 5: Dec 8 (Assigned 31, Completed 29) -->
+                    <rect x="468" y="58" width="24" height="130" rx="4" fill="#DCC4AA"></rect>
+                    <rect x="496" y="66" width="24" height="122" rx="4" fill="#B8C5AD"></rect>
+                    <text x="494" y="210" text-anchor="middle" fill="#796C63" font-family="Manrope, sans-serif" font-size="12" font-weight="500">Dec 8</text>
+
+                    <!-- Week 6: Dec 15 (Assigned 28, Completed 25) -->
+                    <rect x="568" y="70" width="24" height="118" rx="4" fill="#DCC4AA"></rect>
+                    <rect x="596" y="83" width="24" height="105" rx="4" fill="#B8C5AD"></rect>
+                    <text x="594" y="210" text-anchor="middle" fill="#30251F" font-family="Manrope, sans-serif" font-size="12" font-weight="600">Dec 15</text>
+                  </svg>
+                </div>
+
+                <footer class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-warm-sand">
+                  <div class="flex items-center gap-6">
+                    <div class="flex items-baseline gap-2">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-dark-chocolate tabular-nums">152</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">completed of 168 assigned</span>
+                    </div>
+                  </div>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sage-surface text-on-sage-surface">
+                    <span class="w-1.5 h-1.5 rounded-full bg-on-sage-surface" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">90.5% completion rate</span>
+                  </span>
+                </footer>
+              </section>
+
+              <!-- 2. Upcoming Event Timeline -->
+              <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-vanilla-card border border-warm-sand rounded-md p-5 sm:p-6 flex flex-col gap-4">
+                <header class="flex items-center justify-between gap-3">
+                  <div>
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-chocolate">Upcoming event timeline</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Scheduled briefings, partner reviews, and operational milestones</p>
+                  </div>
+                  <a href="#events" class="font-label text-label-md text-cocoa-brown hover:text-dark-chocolate transition-colors duration-state-change">View all events</a>
+                </header>
+
+                <div class="divide-y divide-warm-sand">
+                  <!-- Event 1 -->
+                  <div class="py-3.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3.5">
+                      <div class="w-12 shrink-0 flex flex-col items-center justify-center py-1.5 rounded bg-pastel-cream border border-warm-sand">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">DEC</span>
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-chocolate tabular-nums">16</span>
+                      </div>
+                      <div class="flex flex-col gap-0.5">
+                        <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-dark-chocolate">Q1 Partner Summit Dry Run</h3>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text tabular-nums">10:00 AM – 11:15 AM · Main Boardroom &amp; Zoom</p>
+                      </div>
+                    </div>
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="self-start sm:self-center inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sage-surface text-on-sage-surface shrink-0">
+                      <span class="w-1.5 h-1.5 rounded-full bg-on-sage-surface" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Confirmed</span>
+                    </span>
+                  </div>
+
+                  <!-- Event 2 -->
+                  <div class="py-3.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3.5">
+                      <div class="w-12 shrink-0 flex flex-col items-center justify-center py-1.5 rounded bg-pastel-cream border border-warm-sand">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">DEC</span>
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-chocolate tabular-nums">17</span>
+                      </div>
+                      <div class="flex flex-col gap-0.5">
+                        <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-dark-chocolate">Executive Operations Sync</h3>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text tabular-nums">2:00 PM – 3:00 PM · Leadership Suite</p>
+                      </div>
+                    </div>
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="self-start sm:self-center inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-caramel-surface text-on-caramel-surface shrink-0">
+                      <span class="w-1.5 h-1.5 rounded-full bg-on-caramel-surface" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Briefing draft</span>
+                    </span>
+                  </div>
+
+                  <!-- Event 3 -->
+                  <div class="py-3.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3.5">
+                      <div class="w-12 shrink-0 flex flex-col items-center justify-center py-1.5 rounded bg-pastel-cream border border-warm-sand">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">DEC</span>
+                        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-chocolate tabular-nums">18</span>
+                      </div>
+                      <div class="flex flex-col gap-0.5">
+                        <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-dark-chocolate">Northstar Logistics Renewal Call</h3>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text tabular-nums">11:30 AM – 12:15 PM · Partnership Desk</p>
+                      </div>
+                    </div>
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="self-start sm:self-center inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-terracotta-surface text-on-terracotta-surface shrink-0">
+                      <span class="w-1.5 h-1.5 rounded-full bg-on-terracotta-surface" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">SLA pending</span>
+                    </span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 3. Recent Operational Activity -->
+              <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-vanilla-card border border-warm-sand rounded-md p-5 sm:p-6 flex flex-col gap-4">
+                <header class="flex items-center justify-between gap-3">
+                  <div>
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-chocolate">Recent operational activity</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Latest updates across tasks, partner records, and assistant runs</p>
+                  </div>
+                  <a href="#activity-log" class="font-label text-label-md text-cocoa-brown hover:text-dark-chocolate transition-colors duration-state-change">Full log</a>
+                </header>
+
+                <ul class="divide-y divide-warm-sand">
+                  <li class="py-3 first:pt-1 last:pb-1 flex items-start justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                      <span class="w-7 h-7 rounded-full bg-sage-surface text-on-sage-surface flex items-center justify-center shrink-0 mt-0.5">
+                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check</span>
+                      </span>
+                      <div class="flex flex-col gap-0.5">
+                        <p data-design-text-token="body-md" class="font-body text-body-md text-primary-text">
+                          <span class="font-semibold">Marcus Chen</span> completed <span class="font-semibold">Q4 Vendor Insurance Verification</span>
+                        </p>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Tasks · Compliance Queue</span>
+                      </div>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums shrink-0">18m ago</span>
+                  </li>
+
+                  <li class="py-3 first:pt-1 last:pb-1 flex items-start justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                      <span class="w-7 h-7 rounded-full bg-caramel-surface text-on-caramel-surface flex items-center justify-center shrink-0 mt-0.5">
+                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">auto_awesome</span>
+                      </span>
+                      <div class="flex flex-col gap-0.5">
+                        <p data-design-text-token="body-md" class="font-body text-body-md text-primary-text">
+                          <span class="font-semibold">CatalystOps AI</span> extracted 4 action items from <span class="font-semibold">Summit Planning Notes</span>
+                        </p>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">AI Assistant · Assigned to Events</span>
+                      </div>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums shrink-0">1h ago</span>
+                  </li>
+
+                  <li class="py-3 first:pt-1 last:pb-1 flex items-start justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                      <span class="w-7 h-7 rounded-full bg-caramel-surface text-on-caramel-surface flex items-center justify-center shrink-0 mt-0.5">
+                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">mail</span>
+                      </span>
+                      <div class="flex flex-col gap-0.5">
+                        <p data-design-text-token="body-md" class="font-body text-body-md text-primary-text">
+                          <span class="font-semibold">Hannah Alverez</span> drafted renewal follow-up for <span class="font-semibold">Meridian Health</span>
+                        </p>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Communications · Ready for review</span>
+                      </div>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text tabular-nums shrink-0">3h ago</span>
+                  </li>
+                </ul>
+              </section>
+
+            </div>
+
+            <!-- Right Column (~35% -> 4 of 12 cols) -->
+            <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+
+              <!-- 1. AI Quick Actions (Compact, Functional, No Promo Banner) -->
+              <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-vanilla-card border border-warm-sand rounded-md p-5 flex flex-col gap-4">
+                <header class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-cocoa-brown" aria-hidden="true">auto_awesome</span>
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-chocolate">AI quick actions</h2>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Assistant</span>
+                </header>
+
+                <form id="ai-quick-form" class="flex flex-col gap-2.5">
+                  <label for="ai-prompt-input" class="sr-only">Ask CatalystOps AI</label>
+                  <div class="flex items-center gap-2">
+                    <input id="ai-prompt-input" type="text" placeholder="Paste notes or ask for a draft..." class="flex-1 min-w-0 rounded bg-pastel-cream border border-warm-sand px-3 py-2 font-body text-body-sm text-primary-text placeholder:text-secondary-text focus:border-cocoa-brown focus:outline-none focus:ring-1 focus:ring-cocoa-brown">
+                    <button type="submit" aria-label="Run assistant command" class="inline-flex items-center justify-center w-9 h-9 rounded bg-dark-chocolate text-light-on-primary hover:bg-cocoa-brown transition-colors duration-state-change shrink-0">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                    </button>
+                  </div>
+                </form>
+
+                <div class="flex flex-wrap gap-2">
+                  <!-- COMPONENT: button-with-icon -->
+                  <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" data-ai-preset="Extract action items from the Q1 Summit planning notes" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-pastel-cream text-primary-text border border-warm-sand hover:border-cocoa-brown transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[15px] text-cocoa-brown" aria-hidden="true">checklist</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Extract tasks</span>
+                  </button>
+
+                  <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" data-ai-preset="Draft a concise renewal follow-up for Meridian Health" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-pastel-cream text-primary-text border border-warm-sand hover:border-cocoa-brown transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[15px] text-cocoa-brown" aria-hidden="true">edit_note</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Draft communication</span>
+                  </button>
+
+                  <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" data-ai-preset="Generate weekly operations summary for leadership" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-pastel-cream text-primary-text border border-warm-sand hover:border-cocoa-brown transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[15px] text-cocoa-brown" aria-hidden="true">description</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Generate report</span>
+                  </button>
+                </div>
+
+                <p id="ai-status-feedback" data-design-text-token="body-sm" class="font-body text-body-sm text-cocoa-brown" hidden></p>
+              </section>
+
+              <!-- 2. Items Requiring Attention -->
+              <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-vanilla-card border border-warm-sand rounded-md p-5 flex flex-col gap-3.5">
+                <header class="flex items-center justify-between gap-2">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-chocolate">Items requiring attention</h2>
+                  <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-terracotta-surface text-on-terracotta-surface">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3</span>
+                  </span>
+                </header>
+
+                <ul class="divide-y divide-warm-sand">
+                  <li class="py-3 first:pt-0.5 last:pb-0.5 flex items-start justify-between gap-3">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-chocolate">Finalize Q1 Summit AV contract</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Overdue by 2 days · Events</span>
+                    </div>
+                    <a href="#tasks" class="font-label text-label-md text-cocoa-brown hover:text-dark-chocolate shrink-0">Review</a>
+                  </li>
+
+                  <li class="py-3 first:pt-0.5 last:pb-0.5 flex items-start justify-between gap-3">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-chocolate">Approve annual catering invoice</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Overdue by 1 day · Finance Ops</span>
+                    </div>
+                    <a href="#tasks" class="font-label text-label-md text-cocoa-brown hover:text-dark-chocolate shrink-0">Review</a>
+                  </li>
+
+                  <li class="py-3 first:pt-0.5 last:pb-0.5 flex items-start justify-between gap-3">
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-chocolate">Sign off Northstar SLA redlines</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Due tomorrow · Partnerships</span>
+                    </div>
+                    <a href="#partnerships" class="font-label text-label-md text-cocoa-brown hover:text-dark-chocolate shrink-0">Review</a>
+                  </li>
+                </ul>
+              </section>
+
+              <!-- 3. Upcoming Partnership Follow-ups -->
+              <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-vanilla-card border border-warm-sand rounded-md p-5 flex flex-col gap-3.5">
+                <header class="flex items-start justify-between gap-3">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-chocolate text-balance">Upcoming partnership follow-ups</h2>
+                  <a href="#partnerships" class="font-label text-label-md text-cocoa-brown hover:text-dark-chocolate shrink-0 whitespace-nowrap">View all</a>
+                </header>
+
+                <ul class="divide-y divide-warm-sand">
+                  <li class="py-3 first:pt-0.5 last:pb-0.5 flex items-center justify-between gap-3">
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-chocolate truncate">Meridian Health</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text truncate">Co-marketing addendum · Dec 16</span>
+                    </div>
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-caramel-surface text-on-caramel-surface shrink-0">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Draft ready</span>
+                    </span>
+                  </li>
+
+                  <li class="py-3 first:pt-0.5 last:pb-0.5 flex items-center justify-between gap-3">
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-chocolate truncate">Alder &amp; Co. Advisory</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text truncate">Q1 workshop scope · Dec 18</span>
+                    </div>
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-caramel-surface text-on-caramel-surface shrink-0">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Awaiting reply</span>
+                    </span>
+                  </li>
+
+                  <li class="py-3 first:pt-0.5 last:pb-0.5 flex items-center justify-between gap-3">
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-chocolate truncate">Kestrel Supply Group</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text truncate">Annual retainer check-in · Dec 19</span>
+                    </div>
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sage-surface text-on-sage-surface shrink-0">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Scheduled</span>
+                    </span>
+                  </li>
+                </ul>
+              </section>
+
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('sidebar-open-btn');
+      var closeBtn = document.getElementById('sidebar-close-btn');
+      var collapseBtn = document.getElementById('sidebar-collapse-btn');
+      var sidebarLabels = document.querySelectorAll('[data-sidebar-label]');
+      var isCollapsed = false;
+
+      function openMobileSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      }
+
+      function closeMobileSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openMobileSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeMobileSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeMobileSidebar);
+
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', function () {
+          isCollapsed = !isCollapsed;
+          if (isCollapsed) {
+            sidebar.classList.remove('w-[232px]');
+            sidebar.classList.add('w-[72px]');
+            sidebarLabels.forEach(function (el) { el.hidden = true; });
+            collapseBtn.setAttribute('aria-label', 'Expand sidebar');
+          } else {
+            sidebar.classList.remove('w-[72px]');
+            sidebar.classList.add('w-[232px]');
+            sidebarLabels.forEach(function (el) { el.hidden = false; });
+            collapseBtn.setAttribute('aria-label', 'Collapse sidebar');
+          }
+        });
+      }
+
+      var aiInput = document.getElementById('ai-prompt-input');
+      var aiForm = document.getElementById('ai-quick-form');
+      var aiFeedback = document.getElementById('ai-status-feedback');
+      var presetButtons = document.querySelectorAll('[data-ai-preset]');
+
+      presetButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var preset = btn.getAttribute('data-ai-preset') || '';
+          if (aiInput) {
+            aiInput.value = preset;
+            aiInput.focus();
+          }
+        });
+      });
+
+      if (aiForm && aiInput && aiFeedback) {
+        aiForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var query = aiInput.value.trim();
+          if (!query) return;
+          aiFeedback.textContent = 'Queued in AI Assistant: "' + query + '"';
+          aiFeedback.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
